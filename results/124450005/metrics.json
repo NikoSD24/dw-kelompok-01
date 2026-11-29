@@ -17,7 +17,12 @@
     "baris_nasional": 114,
     "baris_gold": 742,
     "baris_nasional_lebar": 30,
-    "keputusan_gold": 3
+    "keputusan_gold": 3,
+    "kolom_terdokumentasi": {
+      "total_kolom_gold": 31,
+      "kolom_dokumentasi": 31,
+      "semua_terdokumentasi": true
+    }
   },
   "seed": 0,
   "data_hash": "16975e3f357e3355c9802a5bb55e462fac15810c27fd856ef7ef049af4873db9",
