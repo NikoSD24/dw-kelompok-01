@@ -10,11 +10,11 @@ Ditulis otomatis oleh `python pipeline.py`. Jangan disunting manual.
 
 | Berkas | Baris | Kolom | sha256 (12 awal) |
 |---|---:|---:|---|
-| `data/silver/silver.parquet` | 1,439 | 11 | `9a57a26c239e` |
-| `data/gold/panel_provinsi.parquet` | 628 | 16 | `f325aff629b8` |
-| `data/gold/tabel_nasional.parquet` | 114 | 16 | `1227aa5634bb` |
-| `data/gold/tabel_nasional_lebar.parquet` | 30 | 8 | `0dfbee8c337d` |
-| `data/gold/rekonsiliasi.parquet` | 36 | 11 | `72d544478d4a` |
+| `data/silver/silver.parquet` | 1,439 | 11 | `e7c43b3ca060` |
+| `data/gold/panel_provinsi.parquet` | 628 | 16 | `86adc1edd7d3` |
+| `data/gold/tabel_nasional.parquet` | 114 | 16 | `24ddf1d51f16` |
+| `data/gold/tabel_nasional_lebar.parquet` | 30 | 8 | `35c77d594a9f` |
+| `data/gold/rekonsiliasi.parquet` | 36 | 11 | `72514861c3d2` |
 
 ## Aturan satu nilai per sel (#20), juga tertulis di log-keputusan.csv
 
