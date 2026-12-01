@@ -116,39 +116,3 @@ direkonsiliasi karena mengukur status gizi anak, bukan PoU/FIES (K-018). Kunci p
 | penjelasan | teks | - | Penjelasan kalimat untuk kategori pada baris ini | Turunan (K-018) |
 | _berkas_raw_utama | teks | - | Berkas mentah asal `nilai_utama` | tabel_nasional |
 | _berkas_raw_pembanding | teks | - | Berkas mentah asal `nilai_pembanding` | tabel_nasional |
-
-<!-- GOLD_COLUMNS_START -->
-| Kolom | Tipe | Satuan | Arti | Asal |
-|---|---|---|---|---|
-| _berkas_raw | str | - | TBD | TBD |
-| _berkas_raw_pembanding | str | - | TBD | TBD |
-| _berkas_raw_utama | str | - | TBD | TBD |
-| _sha256_raw | str | - | TBD | TBD |
-| bukti | str | - | TBD | TBD |
-| catatan_perbandingan | str | - | TBD | TBD |
-| dapat_dibandingkan_dengan | str | - | TBD | TBD |
-| dugaan | str | - | TBD | TBD |
-| is_outlier | bool | - | TBD | TBD |
-| is_patahan | bool | - | TBD | TBD |
-| jenis_periode | str | - | TBD | TBD |
-| kategori | str | - | TBD | TBD |
-| kelompok_indikator | str | - | TBD | TBD |
-| kode_sdg | str | - | TBD | TBD |
-| nama_indikator | str | - | TBD | TBD |
-| nama_wilayah | str | - | TBD | TBD |
-| nilai | float64 | - | TBD | TBD |
-| nilai_pembanding | float64 | - | TBD | TBD |
-| nilai_utama | float64 | - | TBD | TBD |
-| penjelasan | str | - | TBD | TBD |
-| periode | str | - | TBD | TBD |
-| rincian | str | - | TBD | TBD |
-| satuan | str | - | TBD | TBD |
-| selisih | float64 | - | TBD | TBD |
-| seri_kode | str | - | TBD | TBD |
-| seri_pembanding | str | - | TBD | TBD |
-| seri_utama | str | - | TBD | TBD |
-| status_anomali | string | - | TBD | TBD |
-| status_pasangan | str | - | TBD | TBD |
-| sumber | str | - | TBD | TBD |
-| wilayah_kode | int64 | - | TBD | TBD |
-<!-- GOLD_COLUMNS_END -->
