@@ -10,11 +10,11 @@ Bila seorang anggota tidak memakai AI, tulis satu baris pernyataan itu pada tabe
 | NIM | Nama | Komponen & Tugas Utama | Status AI_LOG |
 |---|---|---|---|
 | 124450005 | NI MADE OKTA VIOLA DARMA PUTRI | Transformasi dan panel (katalog 7 seri, `K-006`–`K-013`, pembentuk panel/nasional Gold) | Terisi (1 entri) |
-| 124450025 | GH. MIKAEL NIKO ANTONI SETIADI | Integrasi, penyimpanan, dan skala (analis utama, pemisahan `9999`, rancangan kategori rekonsiliasi) | Menunggu konfirmasi anggota |
+| 124450025 | GH. MIKAEL NIKO ANTONI SETIADI | Integrasi, penyimpanan, dan skala (analis utama, pemisahan `9999`, rancangan kategori rekonsiliasi) | Terisi (1 entri) |
 | 124450032 | Raihan Azwar Faqih Wijaya | Reproduksi & Demo (uji klon bersih, rekonsiliasi `K-018`, SQLite `K-019`) | Terisi (1 entri) |
 | 124450061 | DAFFA KHARISMA ADZANA | Profil dan pembersihan (profiling, anomali `K-002`/`K-017`, grid `K-005`, aturan Gold `K-014`–`K-016`, validasi Pandera) | Terisi (5 entri) |
 | 124450088 | Elsa Sitorus | Validasi dan dokumentasi; Koordinator (`K-001`, `docs/data-dictionary.md`, `reports/tim.md`, koordinasi DoD & PR) | Terisi (3 entri) |
-| 124450112 | Zannuba Arifah Ilman | Ekstraksi dan lineage; Integrator (`src/ekstraksi/` 14 berkas BPS/WDI/WHO, `_berkas_raw`/`_sha256_raw`) | Menunggu konfirmasi anggota |
+| 124450112 | Zannuba Arifah Ilman | Ekstraksi dan lineage; Integrator (`src/ekstraksi/` 14 berkas BPS/WDI/WHO, `_berkas_raw`/`_sha256_raw`) | Terisi (1 entri) |
 
 ## Log Pemakaian AI
 
