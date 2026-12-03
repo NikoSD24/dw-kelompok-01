@@ -95,30 +95,20 @@ python -c "import sqlite3,pandas as pd; c=sqlite3.connect('data/capstone.sqlite'
 | `ModuleNotFoundError: No module named 'pandas'` | Lingkungan belum aktif. Aktifkan `.venv`, lalu ulangi `pip install -r requirements.txt` |
 | `git status` menampilkan Parquet berubah | Versi pustaka berbeda dari `requirements.txt`. Jalankan ulang `pip install -r requirements.txt` di `.venv` |
 
-## Mulai
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python unduh_data.py --kasus <N>        # N = nomor di kartu Kasus tim
-```
-
-`unduh_data.py` mengisi `data/raw/` dan memeriksa sha256 setiap berkas terhadap
-`data/raw/MANIFEST.csv`. Baca `data/KASUS.md`: seri utama, pembanding, dan hal yang perlu
-diperhatikan untuk kasus Anda. `data/raw/` tidak di-commit; anggota lain cukup mengunduh ulang.
-
 ## Struktur
 
 ```text
 unduh_data.py          milik starter — unduh paket kasus dari Release dan periksa sha256
-pipeline.py            satu perintah reproduksi: ekstraksi -> silver -> gold -> validasi
+pipeline.py            satu perintah reproduksi: ekstraksi -> silver -> gold -> sql -> validasi
 src/common/            milik starter — jangan diubah: manifest (lineage sha256), skema (pemeriksa Silver),
                        hasil (results/<nim>/metrics.json untuk bukti artefak di Workbench)
 src/ekstraksi/         tahap 1: pembaca tiap format
 src/silver/            tahap 2–4: profil, pembersihan, penyeragaman
-src/gold/              tahap 4–6: reshape panel, integrasi pembanding, penyimpanan SQL
-src/skala/             tahap 7: arsip WDI 142 rilis (buat sendiri)
+src/gold/              tahap 4–6: panel provinsi, tabel nasional, rekonsiliasi BPS vs WDI
+src/sql/               tahap 5: muat Silver dan Gold ke data/capstone.sqlite dengan kunci primer
+src/skala/             tahap 7: arsip WDI 142 rilis (belum ditambahkan)
 src/validasi/          tahap 8: skema pandera/Great Expectations
+tests/                 unit test: python -m unittest discover -s tests
 data/silver/, data/gold/   keluaran (boleh di-commit bila < 20 MB)
 log-keputusan.csv      setiap keputusan wrangling: apa, alternatif yang ditolak, alasan, dampak baris
 docs/data-dictionary.md    kamus data Silver dan Gold
