@@ -38,6 +38,34 @@ Lingkungan: Windows AMD64, Python 3.13.9, pandas 3.1.1, pyarrow 26.0.1, pandera 
 Sidik keluaran tercatat di `reports/ringkasan_pipeline.md` (contoh: `silver.parquet` `9a57a26c239e…`,
 sama dengan sidik Sprint 1).
 
+## Uji ulang Sprint 3 (3 Des 2026)
+
+Prosedur yang sama dijalankan ulang dari klon bersih untuk DoD Sprint 3 (kartu T-38), dengan venv baru di luar folder kerja.
+
+**Klon `main` @ `033abac` (sebelum dependensi dikunci).** `requirements.txt` masih memakai batas bawah (`pandas>=2.2` dst.), sehingga `pip install` memasang pandas 3.1.2, sedangkan Parquet di repo ditulis dengan pandas 3.0.6.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `unduh_data.py --kasus 1` | 14 berkas cocok dengan MANIFEST.csv |
+| `pipeline.py` | exit 0, 19/19 aturan lolos, 5 tabel SQL cocok dengan Parquet |
+| `git status --short` setelah run | **6 berkas berubah**: 5 Parquet dan `reports/ringkasan_pipeline.md` |
+| Isi data kelima Parquet vs versi di repo | sama (`DataFrame.equals`); yang berbeda hanya metadata `pandas_version` (3.0.6 → 3.1.2) dan sidik sha256 |
+| Unit test | 25/25 OK |
+| Total waktu (termasuk `pip install`) | 207 detik |
+
+**Perbaikan (PR #106, `a45292e`).** Versi keenam dependensi dikunci (`pandas==3.1.2`, `pyarrow==26.0.1`, `openpyxl==3.1.5`, `duckdb==2.0.1`, `pandera==0.36.0`, `matplotlib==3.11.2`), lalu kelima Parquet dan ringkasannya dihasilkan ulang dengan versi tersebut. Pipeline yang dijalankan dua kali berturut-turut memberi hasil identik.
+
+**Klon bersih cabang PR #106 (sesudah dependensi dikunci).**
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `pip install -r requirements.txt` | pandas 3.1.2 |
+| `unduh_data.py --kasus 1` | 14 berkas cocok dengan MANIFEST.csv |
+| `pipeline.py` | exit 0 (5 detik), 19/19 aturan lolos |
+| `git status --short` setelah run | **kosong**: semua keluaran identik dengan repo |
+| Unit test | 25/25 OK |
+| Total waktu (termasuk `pip install`) | 194 detik |
+
 ## Temuan sebelum perbaikan (klon bersih `main` @ 2d96a3b)
 
 Uji yang sama pada `main` sebelum perbaikan menemukan:
