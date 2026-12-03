@@ -13,6 +13,29 @@ panel provinsi × periode × indikator dan tabel nasional, basis data **SQLite**
 **rekonsiliasi** angka nasional BPS dengan WDI. Repositori ini dibuat dari template
 `sains-data/capstone-dw-2026-starter`.
 
+## Pertanyaan yang dijawab
+
+1. Berapa prevalensi ketidakcukupan konsumsi pangan (PoU) dan kerawanan pangan sedang atau berat (FIES)
+   di setiap provinsi pada 2017–2025, dan sejak kapan panel 38 provinsi dapat dianggap lengkap?
+2. Provinsi mana yang nilainya jauh berbeda dari provinsi lain, dan apakah itu keadaan nyata atau patahan seri?
+3. Seberapa jauh angka nasional BPS berbeda dari angka WDI untuk indikator SDG yang sama, dan apa penjelasannya?
+
+## Temuan utama
+
+- **Panel provinsi:** 628 baris (2 indikator × 314). Tiga puluh empat provinsi lengkap 2017–2025; empat
+  provinsi baru Papua hanya punya data 2024–2025. Sel 2017–2023 untuk keempat provinsi itu dibiarkan kosong
+  karena provinsinya belum ada, bukan diisi perkiraan.
+- **Nilai ekstrem dan patahan:** 45 nilai ditandai outlier, terbanyak di Maluku, Maluku Utara, Papua, Papua
+  Barat, dan Nusa Tenggara Timur. Ada 24 penanda patahan seri; 20 di antaranya di Papua dan provinsi
+  pemekarannya. Semuanya ditandai, tidak dibuang.
+- **PoU (`var1473` vs `SN.ITK.DEFC.ZS`):** angka BPS lebih tinggi dari WDI di kedelapan tahun yang berpasangan
+  (2017–2024), rata-rata +2,06 poin persen dan terbesar +3,61 pada 2022. Penyebabnya masih dugaan
+  (perbedaan metode dan data masukan BPS dan FAO).
+- **FIES (`var1474` vs `SN.ITK.MSFI.ZS`):** kedua seri berimpit, rata-rata selisih +0,05 poin persen; selisih
+  terbesar +1,06 pada 2017.
+
+Rincian keputusan dan penjelasannya ada di `reports/tim.md` dan `log-keputusan.csv`.
+
 ## Cara menjalankan ulang
 
 Repo ini berisi pipeline Kelompok 1 untuk **Kasus 01: Kerawanan pangan provinsi** (BPS `var1473` PoU dan
@@ -94,6 +117,28 @@ python -c "import sqlite3,pandas as pd; c=sqlite3.connect('data/capstone.sqlite'
 | `FileNotFoundError: ... data\raw\MANIFEST.csv` | Data mentah belum diunduh. Jalankan `python unduh_data.py --kasus 1` |
 | `ModuleNotFoundError: No module named 'pandas'` | Lingkungan belum aktif. Aktifkan `.venv`, lalu ulangi `pip install -r requirements.txt` |
 | `git status` menampilkan Parquet berubah | Versi pustaka berbeda dari `requirements.txt`. Jalankan ulang `pip install -r requirements.txt` di `.venv` |
+
+## Anggota tim
+
+| Anggota | NIM | Komponen |
+|---|---|---|
+| Ni Made Okta Viola Darma Putri | 124450005 | Transformasi dan panel |
+| GH. Mikael Niko Antoni Setiadi | 124450025 | Integrasi, penyimpanan, dan skala |
+| Raihan Azwar Faqih Wijaya | 124450032 | Reproduksi dan demo |
+| Daffa Kharisma Adzana | 124450061 | Profil dan pembersihan |
+| Elsa Sitorus | 124450088 | Validasi dan dokumentasi (koordinator) |
+| Zannuba Arifah Ilman | 124450112 | Ekstraksi dan lineage |
+
+## Laporan dan dokumentasi
+
+| Berkas | Isi |
+|---|---|
+| [`reports/tim.md`](reports/tim.md) | laporan tim: data dan lineage, masalah data, integrasi dan rekonsiliasi, validasi, pembagian kerja |
+| [`reports/individu/`](reports/individu/) | laporan perorangan setiap anggota |
+| [`reports/reproduksi.md`](reports/reproduksi.md) | hasil uji dari klon bersih |
+| [`log-keputusan.csv`](log-keputusan.csv) | setiap keputusan wrangling, alternatif yang ditolak, dan dampaknya |
+| [`docs/data-dictionary.md`](docs/data-dictionary.md) | kamus data Silver dan Gold |
+| [`AI_LOG.md`](AI_LOG.md) | catatan pemakaian alat AI oleh setiap anggota |
 
 ## Struktur
 
